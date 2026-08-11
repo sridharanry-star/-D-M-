@@ -1,111 +1,111 @@
-*This repository contains the source of the RYUGA extension up to version 2.9.*
-*All newer versions are distributed under a proprietary license.*
+# † DΛЯҠMΛŦŦΞЯ † Userscript Manager
 
-RYUGA is the most popular userscript manager for Google Chrome.
+> **Ultra-Sleek, High-Performance Chrome Manifest V3 Userscript Manager**
 
-Features:
- - manage and edit all your userscripts
- - enable and disable your scripts with 2 clicks
- - easily sync you scripts between different Chrome instances
- - search scripts from userscripts.org by URL (with TamperFire enabled)
-
-Beneath of other tags, functions and features the following ones are supported:
- - full unsafeWindow access
- - all GM_* functions including (GM_registerMenuCommand, GM_getResourceText, GM_getResourceURL, GM_notification)
- - a lot of tags supported by Greasemonkey and Scriptish (like @resource, @require, ...)
-
-For a full overview please take a look at the FAQ or just install TM. ;)
+[![Manifest V3](https://img.shields.io/badge/Manifest-V3-00f0ff.svg?style=for-the-badge)](https://developer.chrome.com/docs/extensions/mv3/intro/)
+[![License](https://img.shields.io/badge/License-GPL--3.0-a855f7.svg?style=for-the-badge)](COPYING)
+[![Chrome Extension](https://img.shields.io/badge/Chrome-Extension-ec4899.svg?style=for-the-badge)](manifest.json)
 
 ---
 
-This code is provided entirely free of charge by the programmer in his spare
-time so donations would be greatly appreciated. Please consider a donation.
+## ⚡ Overview
 
-http://ryuga.net/donate.html
-
----
-
-DOWNLOADS:
-
-RYUGA (stable): 
-   https://chrome.google.com/webstore/detail/dhdgffkkebhmkfjojejmpbldmpobfkfo
-
-RYUGA (beta): developer version, might contain bugs!
-   https://chrome.google.com/webstore/detail/gcalenpjmijncebpfijmoaglllgpjagf
-
-RYUGA (Legacy - Manifest version 1): for browsers based on Chromimum 17.
-   http://ryuga.net/crx/tm_legacy.crx
-
-RYUGA (retro): very old version 1.1.2190, no support!
-   http://ryuga.net/crx/ryuga_retro.crx
+**† DΛЯҠMΛŦŦΞЯ †** is a next-generation userscript manager for Google Chrome and Chromium-based browsers (Brave, Edge, Opera). Designed with an **Ultra-Dark Cosmic Void** aesthetic, it features full Manifest V3 compatibility, declarative Content Security Policy (CSP) handling, and an intuitive management dashboard.
 
 ---
 
-SOURCE:
+## ✨ Features
 
-http://code.google.com/p/ryuga/
-
----
-
-SUPPORT:
-
-FAQ: http://ryuga.net/faq
-API: http://ryuga.net/api
-Meta Data Block: http://ryuga.net/metadata
-
-Report Bugs: http://ryuga.net/bug
-
----
-
-LICENSE: 
-
-GPLv3.  See COPYING for details.
+- 🌌 **Ultra-Dark Void Aesthetic**: Stunning cyberpunk gothic dark theme with glowing neon cyan and purple accents, glassmorphic cards, and smooth micro-interactions.
+- ⚡ **Manifest V3 Native**: Engineered from the ground up for Chrome MV3 using `chrome.scripting`, `declarativeNetRequest`, and service worker background execution.
+- 📜 **Full Userscript Support**: Compatible with complex web userscripts (including **Vencord** and custom Discord/web mods).
+- 🎛️ **Popup & Dashboard Control**:
+  - Quickly toggle individual userscripts **ON / OFF** with instant state saving.
+  - Active page tab detection with real-time `ACTIVE` badges.
+  - Search installed scripts by name, match pattern, description, or author.
+- 📝 **Built-in Script Editor**:
+  - Auto-parses userscript metadata (`@name`, `@match`, `@version`, `@author`, `@description`, `@updateURL`).
+  - Code syntax checking and JetBrains Mono monospace code editor.
+- 📤 **Backup & Import System**:
+  - Export and import all installed scripts via `.json` backup files or `.user.js` files.
+  - Drag-and-drop script import support directly on the dashboard.
+- 🔄 **Auto-Update Engine**: One-click update checking for scripts configured with an `@updateURL`.
 
 ---
 
-DEPENDENCIES:
+## 🛠️ Supported GM_* APIs
 
-Google Chrome or Chromium 17 or higher
-
-BASIC BUILD INSTRUCTIONS:
-
-- install Google Chrome or Chromium
-- install Cygwin when using Windows
-- open a konsole/terminal, and type:
-
-cd
-svn checkout http://ryuga.googlecode.com/svn/trunk/ ryuga-read-only
-cd ryuga-read-only
-ln -s build_sys/mkcrxfolder.sh .
-./mkcrxfolder.sh -e0
-
-Depending on your installed browser and OS (I hope this makes the overall scheme clear ;)
-
-chrome.exe --pack-extension=rel/
-chromium.exe --pack-extension=rel/
-
-coogle-chrome --pack-extension=rel/
-chromium-browser --pack-extension=rel/
-
-ls -la now shows two new files:
-
--rw-r--r--  1 user user 305170 Aug 29 09:09 rel.crx
--rw-r--r--  1 user user    916 Aug 29 09:09 rel.pem
-
-rel.crx is the Chrome extension, rel.pem the key to create another RYUGA extension file with the same extension ID
-
-You can install rel.crx by drag'n'drop or (depending on your OS)
-
-chrome.exe rel.crx
-chromium.exe rel.crx
-
-coogle-chrome rel.crx
-chromium-browser rel.crx
+| API | Status | Description |
+| :--- | :---: | :--- |
+| `unsafeWindow` | ✅ | Full access to top-level page window object |
+| `GM_info` | ✅ | Access script handler details, script name, version & metadata |
+| `GM_xmlhttpRequest` | ✅ | Proxied background HTTP requests bypassing CORS / CSP |
+| `GM_getValue` / `GM_setValue` | ✅ | Local storage backed persistent value storage |
+| `GM_deleteValue` / `GM_listValues` | ✅ | Key deletion & enumeration for script storage |
+| `GM_addStyle` | ✅ | Inject custom CSS style blocks into document head |
+| `GM_registerMenuCommand` | ✅ | Register custom script action menu commands in popup |
+| `GM_log` | ✅ | Formatted console logger with Dark Matter styling |
+| `GM_openInTab` | ✅ | Open external URLs in background or foreground tabs |
+| `GM_notification` | ✅ | System desktop notifications |
+| `GM_setClipboard` | ✅ | Clipboard text copier |
 
 ---
 
-This code is provided entirely free of charge by the programmer in his spare
-time so donations would be greatly appreciated. Please consider a donation.
+## 🚀 Installation Guide
 
-Jan Biniok <jan@biniok.net>
-http://ryuga.net/donate.html
+### Loading Unpacked Extension in Chrome / Chromium
+
+1. Clone or download this repository:
+   ```bash
+   git clone https://github.com/your-username/DarkMatter.git
+   ```
+2. Open Google Chrome (or Brave / Edge / Opera) and navigate to:
+   ```text
+   chrome://extensions
+   ```
+3. Enable **Developer mode** using the toggle switch in the top right corner.
+4. Click **Load unpacked**.
+5. Select the `DARKMATTER` directory containing `manifest.json`.
+6. Click the extension icon to launch the **† DΛЯҠMΛŦŦΞЯ †** popup interface or dashboard!
+
+---
+
+## 📖 Usage
+
+### Adding a New Userscript
+
+1. Open the extension popup or click **⚡ Dashboard**.
+2. Navigate to **➕ Create Script**.
+3. Paste your UserScript code into the JavaScript Code editor.
+4. All metadata fields (`@name`, `@match`, `@version`, etc.) will auto-populate.
+5. Click **💾 Save Script**.
+
+### Importing Existing Scripts
+
+- Drag and drop any `.user.js` or `.json` backup file directly onto the Dashboard content area, or click **📤 Import File**.
+
+---
+
+## 📁 Repository Structure
+
+```text
+DARKMATTER/
+├── manifest.json       # Chrome Extension Manifest V3 configuration
+├── background.js       # Background Service Worker & GM_* IPC handlers
+├── content.js          # Content script bridge & injection trigger
+├── action.html         # Extension popup HTML interface
+├── action.js           # Popup controller script
+├── options.html        # Main Dashboard & Script Editor HTML
+├── options.js          # Dashboard controller logic
+├── style.css           # Ultra Dark Void design system CSS
+├── images/             # Extension icons
+├── README.md           # Documentation
+└── COPYING             # GPL-3.0 License
+```
+
+---
+
+## 📄 License
+
+Distributed under the **GPL-3.0 License**. See [`COPYING`](COPYING) for details.
+
