@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>† DΛЯҠMΛŦŦΞЯ †</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      width: 350px;
+      padding: 18px;
+      background-color: var(--dm-bg-base);
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--dm-border);
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand img {
+      width: 28px;
+      height: 28px;
+      filter: drop-shadow(0 0 8px rgba(0, 240, 255, 0.5));
+    }
+    .brand-title {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: 1.2px;
+    }
+    .status-section {
+      background: var(--dm-bg-surface);
+      border: 1px solid var(--dm-border);
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      box-shadow: var(--dm-shadow);
+      backdrop-filter: blur(12px);
+    }
+    .status-info {
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--dm-text-main);
+      letter-spacing: 0.3px;
+    }
+    .section-title {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--dm-neon-cyan);
+      margin-bottom: 10px;
+      font-weight: 700;
+      opacity: 0.9;
+    }
+    .script-list {
+      max-height: 220px;
+      overflow-y: auto;
+      margin-bottom: 16px;
+      padding-right: 2px;
+    }
+    .script-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--dm-bg-surface);
+      border: 1px solid var(--dm-border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      backdrop-filter: blur(10px);
+    }
+    .script-item:hover {
+      border-color: var(--dm-border-hover);
+      background: var(--dm-bg-card-hover);
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6), 0 0 10px rgba(0, 240, 255, 0.15);
+      transform: translateY(-1px);
+    }
+    .script-item-details {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      max-width: 215px;
+      overflow: hidden;
+    }
+    .script-name {
+      font-weight: 700;
+      font-size: 13px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: var(--dm-text-main);
+    }
+    .script-subtext {
+      font-size: 10px;
+      font-weight: 600;
+    }
+    .script-subtext.enabled {
+      color: var(--dm-neon-green);
+      text-shadow: 0 0 8px rgba(16, 185, 129, 0.4);
+    }
+    .script-subtext.disabled {
+      color: var(--dm-text-dim);
+    }
+    .actions {
+      display: flex;
+      gap: 10px;
+    }
+    .actions .dm-btn {
+      flex: 1;
+      justify-content: center;
+      padding: 10px 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="brand">
+      <img src="images/icon.png" alt="icon">
+      <div class="brand-title dm-title">† DΛЯҠMΛŦŦΞЯ †</div>
+    </div>
+  </div>
+
+  <div class="status-section">
+    <div class="status-info" id="statusText">Extension Active</div>
+    <label class="dm-switch">
+      <input type="checkbox" id="masterToggle">
+      <span class="dm-slider"></span>
+    </label>
+  </div>
+
+  <div class="section-title">Installed Userscripts</div>
+  <div class="script-list" id="activeScripts">
+    <div style="color: var(--dm-text-dim); text-align: center; padding: 16px;">No installed scripts</div>
+  </div>
+
+  <div class="section-title" id="menuCommandsHeader" style="display: none;">Script Commands</div>
+  <div class="script-list" id="menuCommandsList" style="display: none;">
+  </div>
+
+  <div class="actions">
+    <button class="dm-btn" id="btnCreate">➕ New Script</button>
+    <button class="dm-btn dm-btn-primary" id="btnDashboard">⚡ Dashboard</button>
+  </div>
+
+  <script src="action.js"></script>
+</body>
+</html>

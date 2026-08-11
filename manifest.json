@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "† DΛЯҠMΛŦŦΞЯ †",
+  "version": "3.0.0",
+  "description": "Ultra-sleek Dark Matter Userscript Manager",
+  "icons": {
+    "32": "images/icon.png",
+    "48": "images/icon48.png",
+    "128": "images/icon128.png"
+  },
+  "action": {
+    "default_icon": "images/icon.png",
+    "default_title": "† DΛЯҠMΛŦŦΞЯ †",
+    "default_popup": "action.html"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "options_page": "options.html",
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting",
+    "webNavigation",
+    "declarativeNetRequest",
+    "notifications"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ]
+}
